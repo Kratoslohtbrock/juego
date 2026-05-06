@@ -124,10 +124,6 @@
       text-align: center;
     }
 
-    .field input[type="text"]::placeholder {
-      color: var(--text-muted);
-    }
-
     .button {
       width: fit-content;
       min-width: 240px;
@@ -150,12 +146,6 @@
       box-shadow: 0 18px 42px rgba(255, 193, 7, 0.32);
     }
 
-    .button.secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-    }
-
     .button:disabled {
       opacity: 0.42;
       cursor: default;
@@ -172,16 +162,9 @@
       border-left: 2px solid rgba(255, 255, 255, 0.08);
     }
 
-    .sidebar h2 {
-      font-size: 2rem;
-      text-align: center;
-    }
+    .sidebar h2 { font-size: 2rem; text-align: center; }
 
-    .leaderboard {
-      display: grid;
-      gap: 14px;
-      width: 100%;
-    }
+    .leaderboard { display: grid; gap: 14px; width: 100%; }
 
     .leaderboard-item {
       display: grid;
@@ -192,19 +175,10 @@
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 1rem;
     }
 
-    .leaderboard-item strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .leaderboard-item span {
-      color: var(--accent);
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
+    .leaderboard-item strong { color: var(--text); font-weight: 700; }
+    .leaderboard-item span { color: var(--accent); font-size: 1.15rem; font-weight: 800; }
 
     .player-tag {
       display: inline-flex;
@@ -219,7 +193,6 @@
       font-weight: 800;
       font-size: clamp(1.25rem, 2vw, 1.9rem);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
     }
 
     .phrase-card {
@@ -235,21 +208,13 @@
     }
 
     .phrase-main {
-      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-size: clamp(2.5rem, 5vw, 4rem);
       letter-spacing: 0.03em;
-      line-height: 1.05;
+      line-height: 1.1;
       text-align: center;
       color: var(--text);
       font-weight: 900;
       text-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .hint {
-      color: var(--text-muted);
-      font-size: 1.25rem;
-      text-align: center;
-      max-width: 880px;
-      margin: 0 auto;
     }
 
     .reveal-panel {
@@ -261,7 +226,7 @@
 
     .answer-box {
       width: 100%;
-      max-width: 860px;
+      max-width: 920px;
       padding: 32px;
       border-radius: 24px;
       background: rgba(9, 15, 30, 0.92);
@@ -271,42 +236,53 @@
       gap: 24px;
     }
 
-    .challenge-box {
-      padding-bottom: 20px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
-    }
-
-    .challenge-title {
-      font-size: 0.95rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .answer-box.hidden {
-      display: none;
-    }
-
     .answer-title {
       font-size: 0.95rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--success);
+      color: #38bdf8;
       margin-bottom: 8px;
     }
 
     .answer-text {
       color: var(--text);
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(2.3rem, 4.5vw, 3.8rem);
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.2;
     }
 
-    .pronunciation-text {
-      color: #9ee7ff;
-      font-size: 1.2rem;
-      font-weight: 600;
+    /* Estilo visual para los espacios vacíos donde va la negación */
+    .missing-part {
+      color: var(--accent-2);
+      background: rgba(255, 122, 24, 0.1);
+      padding: 2px 14px;
+      border-radius: 8px;
+      border-bottom: 3px solid var(--accent-2);
+      font-size: 0.9em;
+    }
+
+    .solution-box {
+      margin-top: 15px;
+      padding-top: 20px;
+      border-top: 1px dashed rgba(255,255,255,0.15);
+      display: none; 
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .sol-item {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sol-title {
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 700;
     }
 
     .buttons-grid {
@@ -321,36 +297,23 @@
       min-height: 120px;
       border-radius: 22px;
       font-size: 1.25rem;
-      letter-spacing: 0.02em;
       box-shadow: 0 14px 34px rgba(0,0,0,0.25);
       border: none;
       cursor: pointer;
       color: white;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .buttons-grid button:hover:not(:disabled) {
-      transform: translateY(-3px);
-    }
+    .buttons-grid button:hover:not(:disabled) { transform: translateY(-3px); }
 
     .reveal-button {
       grid-column: span 3;
       background: linear-gradient(135deg, #4f46e5, #22d3ee);
-      color: white;
     }
 
-    .correct {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-    }
-
-    .incorrect {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-    }
-
-    .next-button {
-      grid-column: span 3;
-      background: linear-gradient(135deg, #f97316, #fb7185);
-    }
+    .correct { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .incorrect { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .next-button { grid-column: span 3; background: linear-gradient(135deg, #f97316, #fb7185); }
 
     .feedback {
       display: none;
@@ -374,19 +337,11 @@
       border: 1px solid rgba(255,255,255,0.07);
       color: var(--text-muted);
       font-size: 1rem;
-      line-height: 1.7;
     }
 
-    .podium {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      width: 100%;
-      margin-top: 20px;
-    }
+    .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; margin-top: 20px; }
 
     .podium-card {
-      position: relative;
       border-radius: 26px;
       padding: 32px;
       background: rgba(255, 255, 255, 0.04);
@@ -397,42 +352,24 @@
       min-height: 280px;
     }
 
-    .podium-card strong {
-      font-size: 3rem;
-      color: var(--accent);
-      line-height: 1.05;
-    }
-
-    .podium-card span {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
-
+    .podium-card strong { font-size: 3rem; color: var(--accent); }
+    .podium-card span { color: var(--text-muted); }
     .podium-card .medal {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
       padding: 10px 14px;
       border-radius: 999px;
       background: rgba(255,255,255,0.08);
-      color: var(--text);
-      font-size: 1rem;
       font-weight: 700;
     }
 
-    .confetti {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
+    .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 
     .confetti-piece {
       position: absolute;
       width: 16px;
       height: 16px;
-      opacity: 0.95;
       border-radius: 4px;
       animation: fall 3.2s ease-in infinite;
     }
@@ -443,6 +380,7 @@
       .podium { grid-template-columns: 1fr; }
       .screen { padding: 30px 28px; }
       .phrase-card { padding: 28px; }
+      .solution-box { grid-template-columns: 1fr; }
       .buttons-grid { grid-template-columns: 1fr; }
       .buttons-grid button { min-height: 100px; }
     }
@@ -460,7 +398,7 @@
         <div class="card" id="startScreen" style="display: flex;">
           <div>
             <h1>Negación en Francés</h1>
-            <p>Juego de pizarra. Configura 1 a 4 jugadores y deja que cada uno pase al frente a resolver el misterio.</p>
+            <p>Juego de pizarra. Coloca la estructura base en pantalla y haz que añadan la negación en el lugar correcto.</p>
           </div>
           <div class="field">
             <label for="playerCount">Número de jugadores</label>
@@ -469,12 +407,11 @@
           <div id="namesContainer"></div>
           <button class="button" id="startButton">Iniciar Juego</button>
           <div class="info-panel">
-            <strong>Instrucciones clave:</strong>
-            <ul style="margin: 14px 0 0 18px; padding: 0; color: var(--text-muted);">
-              <li>En cada turno el reto se mantiene oculto para mantener la sorpresa.</li>
-              <li>El alumno pasa al frente a la pizarra a ciegas o según la instrucción verbal.</li>
-              <li>Presiona "Revelar oración completa" para mostrar simultáneamente la frase en español y su traducción.</li>
-              <li>Después de comparar, selecciona CORRECTO o INCORRECTO.</li>
+            <strong>Dinámica en el Aula:</strong>
+            <ul style="margin: 14px 0 0 18px; padding: 0; color: var(--text-muted); line-height: 1.6;">
+              <li>Al iniciar el turno, se ve el sujeto, verbo y complemento con huecos para la negación: <span style="color:var(--accent-2)">_🔒_</span>.</li>
+              <li>El alumno pasa al frente a escribir en la pizarra física los conectores de negación que faltan.</li>
+              <li>Al presionar <strong>"👁️ Revelar Solución Completa"</strong>, aparecerá la traducción al español y la frase de control terminada.</li>
             </ul>
           </div>
         </div>
@@ -483,23 +420,31 @@
           <div class="player-tag" id="currentTurnTag">Turno de Jugador</div>
           <div class="phrase-card">
             <div>
-              <h2>Reto Oculto 🔒</h2>
-              <p class="hint">Presiona el botón de abajo para revelar el ejercicio asignado al alumno.</p>
+              <h2>Ejercicio de Pizarra 📝</h2>
+              <p class="hint">El estudiante debe escribir en los espacios resaltados para negar la oración.</p>
             </div>
             <div class="reveal-panel">
-              <button class="button reveal-button" id="revealButton">👁️ Revelar oración completa</button>
               
-              <div class="answer-box hidden" id="answerBox">
-                <div class="challenge-box">
-                  <div class="challenge-title">Frase en Español (Reto)</div>
-                  <div class="phrase-main" id="questionText" style="font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 10px;"></div>
-                </div>
+              <div class="answer-box" id="answerBox">
                 <div>
-                  <div class="answer-title">Traducción en Francés</div>
+                  <div class="answer-title">Agrega la negación en la pizarra</div>
                   <div class="answer-text" id="answerText"></div>
-                  <div class="pronunciation-text" id="pronunciationText"></div>
                 </div>
+
+                <div class="solution-box" id="solutionBox">
+                  <div class="sol-item">
+                    <div class="sol-title" style="color: var(--accent-2);">Significado (Español)</div>
+                    <div id="questionText" style="font-size: 1.8rem; font-weight: 700; color: var(--text);"></div>
+                  </div>
+                  <div class="sol-item">
+                    <div class="sol-title" style="color: var(--success);">Frase Negativa Completa</div>
+                    <div id="fullSolutionText" style="font-size: 2rem; font-weight: 800; color: var(--success);"></div>
+                  </div>
+                </div>
+
               </div>
+
+              <button class="button reveal-button" id="revealButton">👁️ Revelar Solución Completa</button>
             </div>
             <div class="buttons-grid">
               <button class="correct" id="correctButton" disabled>¡CORRECTO! 👍</button>
@@ -513,7 +458,7 @@
         <div class="card" id="endScreen" style="display: none;">
           <div>
             <h1>¡Juego terminado!</h1>
-            <p>Revisa el podio y celebra los mejores resultados.</p>
+            <p>Revisa el podio de la clase.</p>
           </div>
           <div class="podium" id="podium"></div>
           <button class="button" id="restartButton">Reiniciar Juego</button>
@@ -524,43 +469,36 @@
       <aside class="sidebar">
         <div>
           <h2>Puntuaciones</h2>
-          <p>Actualización en tiempo real para el profesor.</p>
+          <p>Profesor: Control en vivo de aciertos.</p>
         </div>
         <div class="leaderboard" id="leaderboard"></div>
-        <div class="card" style="background: rgba(255,255,255,0.03);">
-          <h3>Consejos de proyección</h3>
-          <ul style="padding-left: 18px; margin: 0; color: var(--text-muted); line-height:1.8; font-size: 1rem;">
-            <li>Oculta el reto por completo para generar mayor expectativa en el aula.</li>
-            <li>Usa marcador grueso para escribir en la pizarra física.</li>
-            <li>Avanza solo después de calificar la respuesta.</li>
-          </ul>
-        </div>
       </aside>
     </div>
   </div>
 
   <script>
+    // Estructuras modificadas: 'hint' mantiene sujeto, verbo y complemento visibles.
     const phrases = [
-      { challenge: 'No lo sé.', answer: 'Je ne sais pas.' },
-      { challenge: 'No es grave / No pasa nada.', answer: "Ce n'est pas grave." },
-      { challenge: 'No entiendo.', answer: 'Je ne comprends pas.' },
-      { challenge: 'Él no come.', answer: 'Il ne mange pas.' },
-      { challenge: 'A ella no le gusta el café.', answer: "Elle n'aime pas le café." },
-      { challenge: 'Nosotros no queremos.', answer: 'Nous ne voulons pas.' },
-      { challenge: 'No tengo hambre.', answer: "Je n'ai pas faim." },
-      { challenge: 'No estás solo.', answer: "Tu n'es pas seul." },
-      { challenge: 'Ellos no están aquí.', answer: 'Ils ne sont pas ici.' },
-      { challenge: 'No hace frío.', answer: 'Il ne fait pas froid.' },
-      { challenge: 'Ella no trabaja.', answer: 'Elle ne travaille pas.' },
-      { challenge: 'No me gusta eso.', answer: "Je n'aime pas ça." },
-      { challenge: 'No es fácil.', answer: "Ce n'est pas facile." },
-      { challenge: 'No tienes razón.', answer: "Tu n'as pas raison." },
-      { challenge: 'No estamos listos.', answer: 'Nous ne sommes pas prêts.' },
-      { challenge: 'No hablo francés.', answer: 'Je ne parle pas français.' },
-      { challenge: 'No está lloviendo.', answer: 'Il ne pleut pas.' },
-      { challenge: 'No estoy durmiendo.', answer: 'Je ne dorms pas.' },
-      { challenge: 'Ustedes no tienen tiempo.', answer: "Vous n'avez pas the temps." },
-      { challenge: 'No es verdad.', answer: "Ce n'est pas vrai." }
+      { challenge: 'No lo sé.', hint: 'Je <span class="missing-part">_🔒_</span> sais <span class="missing-part">_🔒_</span>.', full: 'Je ne sais pas.' },
+      { challenge: 'No es grave / No pasa nada.', hint: 'Ce <span class="missing-part">_🔒_</span> est <span class="missing-part">_🔒_</span> grave.', full: "Ce n'est pas grave." },
+      { challenge: 'No entiendo.', hint: 'Je <span class="missing-part">_🔒_</span> comprends <span class="missing-part">_🔒_</span>.', full: 'Je ne comprends pas.' },
+      { challenge: 'Él no come.', hint: 'Il <span class="missing-part">_🔒_</span> mange <span class="missing-part">_🔒_</span>.', full: 'Il ne mange pas.' },
+      { challenge: 'A ella no le gusta el café.', hint: 'Elle <span class="missing-part">_🔒_</span> aime <span class="missing-part">_🔒_</span> le café.', full: "Elle n'aime pas le café." },
+      { challenge: 'Nosotros no queremos.', hint: 'Nous <span class="missing-part">_🔒_</span> voulons <span class="missing-part">_🔒_</span>.', full: 'Nous ne voulons pas.' },
+      { challenge: 'No tengo hambre.', hint: 'Je <span class="missing-part">_🔒_</span> ai <span class="missing-part">_🔒_</span> faim.', full: "Je n'ai pas faim." },
+      { challenge: 'No estás solo.', hint: 'Tu <span class="missing-part">_🔒_</span> es <span class="missing-part">_🔒_</span> seul.', full: "Tu n'es pas seul." },
+      { challenge: 'Ellos no están aquí.', hint: 'Ils <span class="missing-part">_🔒_</span> sont <span class="missing-part">_🔒_</span> ici.', full: 'Ils ne sont pas ici.' },
+      { challenge: 'No hace frío.', hint: 'Il <span class="missing-part">_🔒_</span> fait <span class="missing-part">_🔒_</span> froid.', full: 'Il ne fait pas froid.' },
+      { challenge: 'Ella no trabaja.', hint: 'Elle <span class="missing-part">_🔒_</span> travaille <span class="missing-part">_🔒_</span>.', full: 'Elle ne travaille pas.' },
+      { challenge: 'No me gusta eso.', hint: 'Je <span class="missing-part">_🔒_</span> aime <span class="missing-part">_🔒_</span> ça.', full: "Je n'aime pas ça." },
+      { challenge: 'No es fácil.', hint: 'Ce <span class="missing-part">_🔒_</span> est <span class="missing-part">_🔒_</span> facile.', full: "Ce n'est pas facile." },
+      { challenge: 'No tienes razón.', hint: 'Tu <span class="missing-part">_🔒_</span> as <span class="missing-part">_🔒_</span> raison.', full: "Tu n'as pas raison." },
+      { challenge: 'No estamos listos.', hint: 'Nous <span class="missing-part">_🔒_</span> sommes <span class="missing-part">_🔒_</span> prêts.', full: 'Nous ne sommes pas prêts.' },
+      { challenge: 'No hablo francés.', hint: 'Je <span class="missing-part">_🔒_</span> parle <span class="missing-part">_🔒_</span> français.', full: 'Je ne parle pas français.' },
+      { challenge: 'No está lloviendo.', hint: 'Il <span class="missing-part">_🔒_</span> pleut <span class="missing-part">_🔒_</span>.', full: 'Il ne pleut pas.' },
+      { challenge: 'No estoy durmiendo.', hint: 'Je <span class="missing-part">_🔒_</span> dorms <span class="missing-part">_🔒_</span>.', full: 'Je ne dorms pas.' },
+      { challenge: 'Ustedes no tienen tiempo.', hint: 'Vous <span class="missing-part">_🔒_</span> avez <span class="missing-part">_🔒_</span> de temps.', full: "Vous n'avez pas de temps." },
+      { challenge: 'No es verdad.', hint: 'Ce <span class="missing-part">_🔒_</span> est <span class="missing-part">_🔒_</span> vrai.', full: "Ce n'est pas vrai." }
     ];
 
     const playerCountInput = document.getElementById('playerCount');
@@ -572,9 +510,9 @@
     const leaderboardEl = document.getElementById('leaderboard');
     const currentTurnTag = document.getElementById('currentTurnTag');
     const questionText = document.getElementById('questionText');
-    const answerBox = document.getElementById('answerBox');
     const answerText = document.getElementById('answerText');
-    const pronunciationText = document.getElementById('pronunciationText');
+    const solutionBox = document.getElementById('solutionBox');
+    const fullSolutionText = document.getElementById('fullSolutionText');
     const revealButton = document.getElementById('revealButton');
     const correctButton = document.getElementById('correctButton');
     const incorrectButton = document.getElementById('incorrectButton');
@@ -588,7 +526,7 @@
     let currentTurn = 0;
     let totalTurns = 0;
     let gameDeck = [];
-    let answerRevealed = false;
+    let solutionRevealed = false;
 
     function shuffle(array) {
       return array
@@ -598,7 +536,7 @@
     }
 
     function createGameDeck() {
-      const rounds = 3;
+      const rounds = 3; 
       const deckSize = players.length * rounds;
       const shuffled = shuffle([...phrases]);
       gameDeck = shuffled.slice(0, deckSize);
@@ -612,8 +550,8 @@
         const field = document.createElement('div');
         field.className = 'field';
         field.innerHTML = `
-          <label for="player${i}">Jugador ${i}</label>
-          <input id="player${i}" type="text" placeholder="Nombre del jugador ${i}" value="Jugador ${i}" maxlength="20" />
+          <label for="player${i}">Estudiante ${i}</label>
+          <input id="player${i}" type="text" placeholder="Nombre..." value="Alumno ${i}" maxlength="20" />
         `;
         namesContainer.appendChild(field);
       }
@@ -624,7 +562,7 @@
       players = [];
       for (let i = 1; i <= count; i += 1) {
         const input = document.getElementById(`player${i}`);
-        const name = input?.value.trim() || `Jugador ${i}`;
+        const name = input?.value.trim() || `Alumno ${i}`;
         players.push({ name, score: 0 });
       }
     }
@@ -644,7 +582,6 @@
       startScreen.style.display = 'flex';
       gameScreen.style.display = 'none';
       endScreen.style.display = 'none';
-      feedback.style.display = 'none';
     }
 
     function showGameScreen() {
@@ -655,22 +592,18 @@
       renderTurn();
     }
 
-    function getCurrentPlayer() {
-      return players[currentTurn % players.length];
-    }
-
     function renderTurn() {
-      const currentPlayer = getCurrentPlayer();
+      const currentPlayer = players[currentTurn % players.length];
       const phrase = gameDeck[currentTurn];
       currentTurnTag.textContent = `Turno de ${currentPlayer.name} (${currentTurn + 1} / ${totalTurns})`;
       
-      // Asignamos los valores internamente pero mantenemos la caja oculta
+      answerText.innerHTML = phrase.hint; 
       questionText.textContent = phrase.challenge;
-      answerText.textContent = phrase.answer;
-      pronunciationText.textContent = '';
+      fullSolutionText.textContent = phrase.full;
       
-      answerBox.classList.add('hidden');
-      answerRevealed = false;
+      solutionBox.style.display = 'none'; 
+      solutionRevealed = false;
+      
       revealButton.disabled = false;
       correctButton.disabled = true;
       incorrectButton.disabled = true;
@@ -678,22 +611,23 @@
       feedback.style.display = 'none';
     }
 
-    function revealAnswer() {
-      answerBox.classList.remove('hidden');
-      answerRevealed = true;
+    function revealSolution() {
+      solutionBox.style.display = 'grid'; 
+      solutionRevealed = true;
       revealButton.disabled = true;
       correctButton.disabled = false;
       incorrectButton.disabled = false;
-      feedback.style.display = 'none';
     }
 
     function scoreAnswer(points) {
-      if (!answerRevealed) return;
+      if (!solutionRevealed) return;
       const playerIndex = currentTurn % players.length;
       players[playerIndex].score += points;
       updateLeaderboard();
-      feedback.textContent = points > 0 ? '¡Correcto! 10 puntos añadidos.' : 'Respuesta incorrecta. 0 puntos.';
+
+      feedback.textContent = points > 0 ? '¡Correcto! +10 puntos.' : 'Calificado. 0 puntos asignados.';
       feedback.style.display = 'block';
+      
       correctButton.disabled = true;
       incorrectButton.disabled = true;
       nextTurnButton.disabled = false;
@@ -719,17 +653,9 @@
         const card = document.createElement('div');
         card.className = 'podium-card';
         if (player) {
-          card.innerHTML = `
-            <div class="medal">${places[i]}</div>
-            <strong>${player.name}</strong>
-            <span>${player.score} pts</span>
-          `;
+          card.innerHTML = `<div class="medal">${places[i]}</div><strong>${player.name}</strong><span>${player.score} pts</span>`;
         } else {
-          card.innerHTML = `
-            <div class="medal">${places[i]}</div>
-            <strong>---</strong>
-            <span></span>
-          `;
+          card.innerHTML = `<div class="medal">${places[i]}</div><strong>---</strong><span></span>`;
         }
         podiumEl.appendChild(card);
       }
@@ -749,7 +675,6 @@
         piece.style.top = `${-Math.random() * 220 - 20}px`;
         piece.style.background = colors[i % colors.length];
         piece.style.animationDuration = `${Math.random() * 1.5 + 2.5}s`;
-        piece.style.animationDelay = `${Math.random() * 1.5}s`;
         confetti.appendChild(piece);
       }
     }
@@ -761,7 +686,7 @@
       currentTurn = 0;
       showGameScreen();
     });
-    revealButton.addEventListener('click', revealAnswer);
+    revealButton.addEventListener('click', revealSolution);
     correctButton.addEventListener('click', () => scoreAnswer(10));
     incorrectButton.addEventListener('click', () => scoreAnswer(0));
     nextTurnButton.addEventListener('click', nextTurn);
@@ -772,7 +697,7 @@
 
     document.addEventListener('keydown', (event) => {
       if (gameScreen.style.display !== 'flex') return;
-      if (event.key.toLowerCase() === 'r' && !answerRevealed) revealAnswer();
+      if (event.key.toLowerCase() === 'r' && !solutionRevealed) revealSolution();
       if (event.key.toLowerCase() === 'c' && !correctButton.disabled) scoreAnswer(10);
       if (event.key.toLowerCase() === 'i' && !incorrectButton.disabled) scoreAnswer(0);
       if (event.key.toLowerCase() === 'n' && !nextTurnButton.disabled) nextTurn();
