@@ -251,7 +251,6 @@
       line-height: 1.2;
     }
 
-    /* Estilo visual para los espacios vacíos donde va la negación */
     .missing-part {
       color: var(--accent-2);
       background: rgba(255, 122, 24, 0.1);
@@ -265,7 +264,7 @@
       margin-top: 15px;
       padding-top: 20px;
       border-top: 1px dashed rgba(255,255,255,0.15);
-      display: none; 
+      display: none; /* Se maneja estrictamente con JS inline-style */
       grid-template-columns: 1fr 1fr;
       gap: 22px;
     }
@@ -409,9 +408,9 @@
           <div class="info-panel">
             <strong>Dinámica en el Aula:</strong>
             <ul style="margin: 14px 0 0 18px; padding: 0; color: var(--text-muted); line-height: 1.6;">
-              <li>Al iniciar el turno, se ve el sujeto, verbo y complemento con huecos para la negación: <span style="color:var(--accent-2)">_🔒_</span>.</li>
-              <li>El alumno pasa al frente a escribir en la pizarra física los conectores de negación que faltan.</li>
-              <li>Al presionar <strong>"👁️ Revelar Solución Completa"</strong>, aparecerá la traducción al español y la frase de control terminada.</li>
+              <li>Al iniciar el turno, la oración rota en francés <strong>SIEMPRE estará visible</strong>. El español está completamente oculto.</li>
+              <li>El alumno pasa al frente a escribir en la pizarra física los conectores de negación que corresponden.</li>
+              <li>Al presionar <strong>"👁️ Revelar Solución Completa"</strong>, aparecerán abajo la traducción al español y la frase de control resuelta.</li>
             </ul>
           </div>
         </div>
@@ -421,13 +420,13 @@
           <div class="phrase-card">
             <div>
               <h2>Ejercicio de Pizarra 📝</h2>
-              <p class="hint">El estudiante debe escribir en los espacios resaltados para negar la oración.</p>
+              <p class="hint">El estudiante debe escribir en la pizarra física donde van los conectores de negación.</p>
             </div>
             <div class="reveal-panel">
               
-              <div class="answer-box" id="answerBox">
+              <div class="answer-box">
                 <div>
-                  <div class="answer-title">Agrega la negación en la pizarra</div>
+                  <div class="answer-title">Completa los espacios de negación en la pizarra</div>
                   <div class="answer-text" id="answerText"></div>
                 </div>
 
@@ -477,7 +476,6 @@
   </div>
 
   <script>
-    // Estructuras modificadas: 'hint' mantiene sujeto, verbo y complemento visibles.
     const phrases = [
       { challenge: 'No lo sé.', hint: 'Je <span class="missing-part">_🔒_</span> sais <span class="missing-part">_🔒_</span>.', full: 'Je ne sais pas.' },
       { challenge: 'No es grave / No pasa nada.', hint: 'Ce <span class="missing-part">_🔒_</span> est <span class="missing-part">_🔒_</span> grave.', full: "Ce n'est pas grave." },
@@ -597,10 +595,14 @@
       const phrase = gameDeck[currentTurn];
       currentTurnTag.textContent = `Turno de ${currentPlayer.name} (${currentTurn + 1} / ${totalTurns})`;
       
+      // Inyección inmediata del texto incompleto en francés. SIEMPRE visible.
       answerText.innerHTML = phrase.hint; 
+      
+      // Cargamos el backend de los textos que se revelarán luego
       questionText.textContent = phrase.challenge;
       fullSolutionText.textContent = phrase.full;
       
+      // Forzamos que la solución permanezca oculta mediante style directo
       solutionBox.style.display = 'none'; 
       solutionRevealed = false;
       
@@ -612,6 +614,7 @@
     }
 
     function revealSolution() {
+      // Al presionar el botón, cambiamos el display de none a grid
       solutionBox.style.display = 'grid'; 
       solutionRevealed = true;
       revealButton.disabled = true;
